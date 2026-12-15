@@ -135,6 +135,7 @@ Buzzer::Buzzer(ledc_timer_config_t* timer_config,
 Buzzer::~Buzzer() {
     // The task blocks on the queue, so it must be deleted first.
     vTaskDelete(task_handle_);
+    Stop();  // Silence a beep that the task can no longer end.
     vQueueDelete(queue_handle_);
 }
 
