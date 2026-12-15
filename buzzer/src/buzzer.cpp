@@ -133,8 +133,9 @@ Buzzer::Buzzer(ledc_timer_config_t* timer_config,
 }
 
 Buzzer::~Buzzer() {
-    vQueueDelete(queue_handle_);
+    // The task blocks on the queue, so it must be deleted first.
     vTaskDelete(task_handle_);
+    vQueueDelete(queue_handle_);
 }
 
 BaseType_t Buzzer::Beep(uint32_t frequency, uint32_t duration_ms) {
